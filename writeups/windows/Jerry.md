@@ -60,10 +60,7 @@ nt authority\system
 
 > 補足: WARはJSPをまとめたzip。JSPはTomcatプロセス権限で動き、WindowsのTomcatは大抵SYSTEMなので、デプロイ権限の奪取が即SYSTEMになる。
 
-user flag: `<REDACTED>`
-root flag: `<REDACTED>`
-
-> このマシンは Foothold と同時に SYSTEM を取得するため、別途の権限昇格工程はない。user.txt と root.txt は同じ階層（Administrator のデスクトップ）にまとめて置かれている。
+> このマシンは Foothold と同時に SYSTEM を取得するため、別途の権限昇格工程はない。
 
 ## Lessons Learned
 

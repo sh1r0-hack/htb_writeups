@@ -110,9 +110,6 @@ uid=0(root) gid=0(root) groups=0(root)
 
 > 補足: `sudo -l` でroot実行可能なバイナリが出たらGTFOBinsを引く。perl等はシェルエスケープで即root、NOPASSWDならパスワードも不要。
 
-user flag: `<REDACTED>`
-root flag: `<REDACTED>`
-
 ## Lessons Learned
 
 - `/cgi-bin/` の存在は Shellshock を真っ先に疑う合図。CGIスクリプトを1つ見つければ User-Agent 注入で疎通確認できる。

@@ -7,8 +7,6 @@
 | 攻略日 | 2022-09-04 |
 | 主要テクニック | Drupal 7 (Drupalgeddon2) RCE / MS10-059 によるカーネル権限昇格 |
 
-> 注記: OneNote上の表記は "Basterd" ですが、HTBの正式名は "Bastard" です。このページの画像は作成当時 imgur への外部リンクで記録していたため、本リポジトリには含まれていません（リンク切れの可能性あり）。
-
 ## Recon
 
 ### nmap
@@ -66,8 +64,6 @@ PS C:\inetpub\drupal-7.54>
 
 `C:\Users\dimitris\Desktop\user.txt` を取得。
 
-user flag: `<REDACTED>`
-
 ## Privilege Escalation
 
 ### OS情報の確認
@@ -121,8 +117,6 @@ nt authority\system
 ```
 
 > 補足: Hotfixが空の古いWindowsはカーネルエクスプロイトが通る。`systeminfo`→windows-exploit-suggester でMS番号を特定する。
-
-root flag: `<REDACTED>`
 
 ## Lessons Learned
 

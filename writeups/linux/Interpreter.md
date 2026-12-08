@@ -7,8 +7,6 @@
 | 攻略日 | 2026-07 |
 | 主要テクニック | Mirth Connect RCE (CVE-2023-43208) / DB上のPBKDF2ハッシュのクラック / 内部Flaskサービスのf-string eval インジェクション (root) |
 
-> 注記: 認証情報・ハッシュ・flagは伏せ、それらが写るスクショはflag部分を除いています。
-
 ## Recon
 
 ポートは 22, 80, 443, 6661。Web は **Mirth Connect**（NextGen Healthcare の医療データ連携プラットフォーム）。
@@ -96,9 +94,6 @@ root がサービスを実行しているため、root シェルを取得。
 ![](../img/Interpreter_11.png)
 
 > 補足: `eval(f"f'''{template}'''")` は二重評価。入力で `'''` を閉じて `+式+` を差し込めば任意式が走る。入力フィルタで引数が使えない時は、ペイロードを事前ファイル化して「ファイル実行だけ」に落とす。
-
-user flag: `<REDACTED>`
-root flag: `<REDACTED>`
 
 ## Lessons Learned
 

@@ -7,8 +7,6 @@
 | 攻略日 | 2026-10 |
 | 主要テクニック | zip 引数インジェクション (GTFOBins) によるRCE / SQLite からの認証情報取得 / 制約付き sudo tcpdump + AppArmor 回避 + update-motd.d による権限昇格 |
 
-> 注記: 認証情報・flagは伏せています。root の権限昇格は要素が多いため、要点を中心に記載しています。
-
 ## Recon
 
 ポートは 22, 80。Web は「How do my packets look like?」というパケットキャプチャ管理アプリ。同一ユーザを再登録すると `UNIQUE constraint failed: users.username` が出て、SQLite バックエンドだと分かる。
@@ -93,9 +91,6 @@ uid=1001(fritz) ... euid=0(root) ...
 ```
 
 > 補足: 権限昇格の定石は「自分が書き込めるパスに、上位権限が実行するファイルを置く」。ここでは制約付き tcpdump の書き込み先を update-motd.d に向け、root が定期実行する枠に SUID bash 生成スクリプトを差し込んでいる。
-
-user flag: `<REDACTED>`
-root flag: `<REDACTED>`
 
 ## Lessons Learned
 

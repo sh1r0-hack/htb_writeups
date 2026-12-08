@@ -7,8 +7,6 @@
 | 攻略日 | 2026-06 |
 | 主要テクニック | LFI / Werkzeug デバッガ PIN 算出による RCE / DB経由の横移動 / Chrome リモートデバッグ / CVE-2023-22809 (sudoedit) による権限昇格 |
 
-> 注記: 認証情報・ハッシュ・vault内容が写るスクショは除外し、値はすべて伏せています（`<REDACTED>`）。最終 root シェルのキャプチャはメモに無いため、権限昇格は手順と原理まで記載。
-
 ## Recon
 
 ### nmap / Web
@@ -122,9 +120,6 @@ EDITOR='vim -- /app/venv/bin/activate' sudoedit -u dev_admin /app/config_test.js
 `/etc/bash.bashrc` が `/app/venv/bin/activate` を source している。root が走らせる処理（`/app/test_and_update.sh` が pytest 経由で動くのを pspy で UID=0 として確認）がbashを起動する際にこの `activate` が読み込まれる。よって上の手法で `activate` に悪意あるコマンドを書き込めば、root のタイミングで実行され権限昇格に至る。
 
 > 補足: 「自分が書けるファイル」×「rootが読む/実行するファイル」の交差を探すのが定石。ここでは書ける `activate` を root がsourceする。
-
-user flag: `<REDACTED>`
-root flag: `<REDACTED>`
 
 ## Lessons Learned
 

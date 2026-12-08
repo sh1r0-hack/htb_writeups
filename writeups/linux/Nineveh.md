@@ -7,8 +7,6 @@
 | 攻略日 | 2022-09-04 |
 | 主要テクニック | ログインのブルートフォース / phpLiteAdmin によるPHPコード書き込み + LFI / chkrootkit の cron を悪用した権限昇格 |
 
-> 注記: このページの画像は作成当時 imgur への外部リンクで記録していたため、本リポジトリには含まれていません（リンク切れの可能性あり）。必要なら貼り直します。
-
 ## Recon
 
 ### nmap
@@ -139,9 +137,6 @@ uid=0(root) gid=0(root) groups=0(root)
 ```
 
 > 補足: chkrootkit 0.49以前は `/tmp/update` を実行してしまう。root の cron を pspy で見つけたら、呼ばれる外部ファイルを書けないか確認する。
-
-user flag: `<REDACTED>`
-root flag: `<REDACTED>`
 
 ## Lessons Learned
 

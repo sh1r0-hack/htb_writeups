@@ -82,8 +82,6 @@ Welcome to Ubuntu 20.04.2 LTS
 
 ![](../img/Cap_12.png)
 
-user flag: `<REDACTED>`
-
 ## Privilege Escalation
 
 ### sudo は不可
@@ -119,8 +117,6 @@ uid=0(root) ...
 ```
 
 ![](../img/Cap_15.png)
-
-root flag: `<REDACTED>`
 
 ## Lessons Learned
 

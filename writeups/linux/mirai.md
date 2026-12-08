@@ -7,8 +7,6 @@
 | 攻略日 | 2022-08-19 |
 | 主要テクニック | Pi-hole の特定 / Raspberry Pi デフォルト認証情報 / sudo NOPASSWD: ALL による権限昇格 |
 
-> 注記: このページはスクリーンショットなし（テキストメモのみ）です。
-
 ## Recon
 
 ### nmap
@@ -68,9 +66,6 @@ uid=0(root) gid=0(root) groups=0(root)
 即 root。
 
 > 補足: `(ALL) NOPASSWD: ALL` は実質root。ログインできた時点で昇格は完了している。
-
-user flag: `<REDACTED>`
-root flag: `<REDACTED>`
 
 > 補足: root.txt は通常の場所になく、取り外されたUSB（`/media/usbstick`）の痕跡復元が必要。消えたファイルも痕跡から辿る発想の練習になる。
 
