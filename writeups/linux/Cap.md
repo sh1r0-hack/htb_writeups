@@ -7,10 +7,6 @@
 | 攻略日 | 2022-01-13 |
 | 主要テクニック | IDOR によるpcap取得 / 認証情報の平文漏洩 / `cap_setuid` capability による権限昇格 |
 
-## Summary
-
-Webダッシュボードのパケットキャプチャ機能に IDOR があり、他ユーザーのキャプチャ結果（`/data/0`）をダウンロードできる。そのpcapにFTPの平文認証情報が含まれており、同じ認証情報でSSHログインが可能。`python3.8` に `cap_setuid` capability が付与されているため、これを悪用してroot権限を取得する。
-
 ## Recon
 
 ### nmap
@@ -39,7 +35,7 @@ FTP(21)、SSH(22)、HTTP(80) が開いている。
 
 Security Snapshot のURLが `http://10.10.10.245/data/<id>` という連番になっている。自分のキャプチャは `/data/0` 以外の番号だが、`/data/0` にアクセスすると別ユーザー（おそらく管理者）のキャプチャを取得できる。
 
-> 補足: これは IDOR (Insecure Direct Object Reference) の典型例。オブジェクトをURL中の連番IDだけで参照し、そのIDに対する所有者チェックをしていないため、IDを書き換えるだけで他人のリソースにアクセスできる。`/data/0` のように端の値・小さい値を試すのが定石。
+> 補足: 連番IDで参照し所有者チェックをしない典型的な IDOR。`/data/0` のような端の値を試すのが定石。
 
 ![](../img/Cap_03.png)
 
@@ -60,7 +56,7 @@ PASS <REDACTED>
 ![](../img/Cap_06.png)
 ![](../img/Cap_07.png)
 
-> 補足: FTP(21)は制御チャネルを暗号化しないため、認証情報・コマンド・ファイル名がすべて平文で流れる。キャプチャを取れる位置にいれば認証情報はそのまま読める。
+> 補足: FTP(21)は平文プロトコルなので、キャプチャを取れれば認証情報がそのまま読める。
 
 ### FTP / SSH ログイン
 
@@ -112,7 +108,7 @@ $ getcap -r / 2>/dev/null
 
 ![](../img/Cap_14.png)
 
-> 補足: `cap_setuid` は、setuidビットなしでもプロセスが任意のUIDに切り替えられる権限。pythonにこれが付いていると、python内から `os.setuid(0)` でUID 0 (root) になり、そのままrootシェルを起動できる。SUIDバイナリ探索だけでなく capability の確認 (`getcap -r /`) も権限昇格の常套手段。
+> 補足: `cap_setuid` 付きの python は `os.setuid(0)` で root になれる。SUIDだけでなく `getcap -r /` の確認も必須。
 
 ### root取得
 

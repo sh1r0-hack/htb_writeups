@@ -9,10 +9,6 @@
 
 > 注記: OneNote上の表記は "Basterd" ですが、HTBの正式名は "Bastard" です。このページの画像は作成当時 imgur への外部リンクで記録していたため、本リポジトリには含まれていません（リンク切れの可能性あり）。
 
-## Summary
-
-Drupal 7.54 が動作しており、Drupalgeddon2 (CVE-2018-7600) の RCE 脆弱性を持つ。exploit-db の PoC を改変してRCEを獲得、PowerShellのリバースシェルを取得する。対象は未パッチの Windows Server 2008 R2 のため、MS10-059 (Chimichurri) のカーネル脆弱性で `nt authority\system` に昇格する。
-
 ## Recon
 
 ### nmap
@@ -53,7 +49,7 @@ $endpoint = 'rest_endpoint';
 GET /dixuSOspsOUU.php?cmd=dir
 ```
 
-> 補足: Drupalgeddon2 は Drupal のフォームAPI配列キー (`#` で始まるプロパティ) の処理不備を突き、認証なしで任意コードを実行する。Drupal 7.x / 8.x 広範囲に影響する重大脆弱性。CHANGELOG.txt でのバージョン特定 → 既知CVE照合が王道。
+> 補足: Drupalgeddon2 はフォームAPI配列キー (`#`プロパティ) の処理不備で認証なしRCE。CHANGELOG.txt でのバージョン特定→CVE照合が王道。
 
 ### リバースシェル
 
@@ -124,7 +120,7 @@ whoami
 nt authority\system
 ```
 
-> 補足: Hotfixが空の古いWindowsはカーネルエクスプロイト一択になりやすい。`systeminfo` → windows-exploit-suggester でビルドとパッチ状況を突き合わせ、該当するMSxx-xxxのPoCを選ぶ流れを押さえておく。SMB共有経由のファイル転送 (impacket-smbserver) はWindows標準コマンドだけで完結するので便利。
+> 補足: Hotfixが空の古いWindowsはカーネルエクスプロイトが通る。`systeminfo`→windows-exploit-suggester でMS番号を特定する。
 
 root flag: `<REDACTED>`
 

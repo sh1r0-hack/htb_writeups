@@ -9,10 +9,6 @@
 
 > 注記: このページはスクリーンショットなし（テキストメモのみ）です。
 
-## Summary
-
-対象は Pi-hole（広告ブロッカー）が動く Raspberry Pi。レスポンスヘッダ `X-Pi-hole` からそれを特定できる。Raspberry Pi の OS（Raspbian）はデフォルトユーザー `pi` / パスワード `raspberry` が有名で、SSH でそのままログインできる。`pi` は `sudo` を NOPASSWD で全コマンド実行できるため、`sudo su` で即 root になる。
-
 ## Recon
 
 ### nmap
@@ -36,7 +32,7 @@ http://10.10.10.48 ... UncommonHeaders[x-pi-hole], lighttpd[1.4.35]
 
 レスポンスに `X-Pi-hole: A black hole for Internet advertisements.` ヘッダ。Pi-hole 確定＝土台は Raspberry Pi。
 
-> 補足: サービス構成（dnsmasqによるDNS + lighttpd）とカスタムヘッダ `X-Pi-hole` で、OSが Raspberry Pi OS (Raspbian) だと特定できる。OSが分かれば、そのディストリ特有のデフォルト設定（既定アカウント）を攻撃の起点にできる。
+> 補足: dnsmasq+lighttpd と `X-Pi-hole` ヘッダから Raspberry Pi OS と特定できる。OSが分かれば既定アカウントを起点にできる。
 
 ## Foothold
 
@@ -50,7 +46,7 @@ pi@raspberrypi:~ $ id
 uid=1000(pi) gid=1000(pi) groups=...,27(sudo),...
 ```
 
-> 補足: Raspberry Pi OS は長年、初期ユーザー `pi` / パスワード `raspberry` が既定だった。パスワード変更を促されても放置される運用が多く、ネットワーク上の Pi は定番の侵入口。既定認証情報は OS・製品を特定した時点で必ず試す。
+> 補足: Raspberry Pi OS は既定が `pi` / `raspberry`。製品を特定したら既定認証情報を必ず試す。
 
 ## Privilege Escalation
 
@@ -71,12 +67,12 @@ uid=0(root) gid=0(root) groups=0(root)
 
 即 root。
 
-> 補足: `sudo -l` の `(ALL) NOPASSWD: ALL` は、そのユーザーが実質 root と同義であることを意味する。パスワードすら要求されないため、ログインできた時点で権限昇格は完了している。
+> 補足: `(ALL) NOPASSWD: ALL` は実質root。ログインできた時点で昇格は完了している。
 
 user flag: `<REDACTED>`
 root flag: `<REDACTED>`
 
-> 補足（このマシンの学び）: root.txt は通常の場所ではなく、取り外されたUSBメモリ上にあった痕跡として扱われる（`/media/usbstick` のマウント跡や削除済みファイルの復元）。これはフォレンジック的な工程で、「ファイルが消えていても痕跡から復元できる」という発想の練習になる。
+> 補足: root.txt は通常の場所になく、取り外されたUSB（`/media/usbstick`）の痕跡復元が必要。消えたファイルも痕跡から辿る発想の練習になる。
 
 ## Lessons Learned
 

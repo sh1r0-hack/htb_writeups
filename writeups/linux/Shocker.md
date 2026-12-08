@@ -7,10 +7,6 @@
 | 攻略日 | 2022-01-25 |
 | 主要テクニック | Shellshock (CVE-2014-6271) による CGI 経由RCE / sudo perl による権限昇格 |
 
-## Summary
-
-`/cgi-bin/` 配下にシェルスクリプト `user.sh` が存在し、Apache の CGI が Bash の Shellshock (CVE-2014-6271) に脆弱。User-Agent ヘッダに悪意あるペイロードを仕込んでRCEを達成し、リバースシェルを取得する。`shelly` ユーザーは `sudo` で `/usr/bin/perl` をパスワードなし実行できるため、perl のワンライナーで root シェルを取得する。
-
 ## Recon
 
 ### nmap
@@ -42,7 +38,7 @@ $ gobuster dir -u http://10.10.10.56/cgi-bin/ -w raft-medium-directories.txt -x 
 
 ![](../img/Shocker_06.png)
 
-> 補足: `/cgi-bin/` 配下の実行可能スクリプト（`.sh` / `.cgi`）は、リクエスト処理時に Bash を起動する。この Bash が脆弱バージョンだと Shellshock が刺さる。CGIディレクトリの発見は Shellshock 探索の起点。
+> 補足: `/cgi-bin/` のスクリプトは処理時にBashを起動する。脆弱版ならShellshockが刺さるので、CGIの発見が探索の起点。
 
 ## Foothold
 
@@ -61,7 +57,7 @@ Content-Type: text/plain
 
 ![](../img/Shocker_07.png)
 
-> 補足: Shellshock は Bash が環境変数に入った「関数定義 `() { :;}`」の直後の文字列まで実行してしまうバグ。CGIはHTTPヘッダを環境変数に展開してスクリプトへ渡すため、User-Agent等に `() { :;}; <コマンド>` を入れるとそのコマンドがサーバ上で実行される。
+> 補足: Shellshock は環境変数内の関数定義 `() { :;}` の後ろを実行するバグ。CGIはHTTPヘッダを環境変数に渡すため、User-Agentに仕込むと実行される。
 
 ### リバースシェル
 
@@ -112,7 +108,7 @@ uid=0(root) gid=0(root) groups=0(root)
 
 ![](../img/Shocker_13.png)
 
-> 補足: `sudo -l` で root 実行できるバイナリが見つかったら、まず GTFOBins を引く。perl / python / vim / find など多くのバイナリは、sudo 実行権限さえあればシェルエスケープで即 root になれる。NOPASSWD 指定だとパスワードすら不要。
+> 補足: `sudo -l` でroot実行可能なバイナリが出たらGTFOBinsを引く。perl等はシェルエスケープで即root、NOPASSWDならパスワードも不要。
 
 user flag: `<REDACTED>`
 root flag: `<REDACTED>`

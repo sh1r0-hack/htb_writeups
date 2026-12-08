@@ -7,10 +7,6 @@
 | 攻略日 | 2022-01-12 |
 | 主要テクニック | Tomcat Manager の弱い認証情報 / WAR ファイルデプロイによる RCE (SYSTEM) |
 
-## Summary
-
-8080番で Apache Tomcat が動作しており、Manager アプリに弱い（デフォルト）認証情報でログインできる。JSPリバースシェルを WAR としてパッケージしてデプロイし、アクセスするとその場で `nt authority\system` としてシェルが取れる。Tomcat はサービスが SYSTEM 権限で動くことが多いため、Foothold = 即 SYSTEM で権限昇格は不要。
-
 ## Recon
 
 ### nmap
@@ -30,7 +26,7 @@ PORT     STATE SERVICE
 
 8080 の Tomcat Manager (`/manager/html`) に、Tomcat のよく知られたデフォルト認証情報でログインできる。
 
-> 補足: Jerry は Tomcat Manager のデフォルト/弱い認証情報がそのまま有効になっている。Tomcat は `tomcat-users.xml` に管理者アカウントを平文で持ち、デフォルト構成だと `tomcat:s3cret` などの既知ペアで入れることがある。Manager に入れれば、任意のWebアプリ（WAR）をアップロード・実行できる。
+> 補足: Tomcat は `tomcat-users.xml` に管理者を平文で持ち、既定だと `tomcat:s3cret` 等で入れる。Manager に入れれば任意のWARを実行できる。
 
 ## Foothold
 
@@ -62,7 +58,7 @@ nt authority\system
 
 ![](../img/Jerry_06.png)
 
-> 補足: WAR (Web Application Archive) は JSP/サーブレットをまとめた zip。Tomcat にデプロイされると Web からアクセス可能になり、JSP内のコードがTomcatプロセスの権限で動く。Windows の Tomcat サービスは SYSTEM で動いていることが多いため、デプロイ権限の奪取がそのまま最高権限の取得になる。
+> 補足: WARはJSPをまとめたzip。JSPはTomcatプロセス権限で動き、WindowsのTomcatは大抵SYSTEMなので、デプロイ権限の奪取が即SYSTEMになる。
 
 user flag: `<REDACTED>`
 root flag: `<REDACTED>`
