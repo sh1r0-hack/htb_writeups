@@ -17,6 +17,7 @@ HackTheBox で攻略した **Retired マシン** の学習用writeupをまとめ
 | [Interpreter](writeups/linux/Interpreter.md) | Linux | Medium | Mirth Connect RCE (CVE-2023-43208) / PBKDF2ハッシュcrack / f-string eval injection (root) |
 | [Dump](writeups/linux/Dump.md) | Linux | Medium | zip引数インジェクション / SQLite認証情報 / sudo tcpdump + update-motd.d 権限昇格 |
 | [Pterodactyl](writeups/linux/Pterodactyl.md) | Linux | Hard | Pterodactyl Panel RCE (CVE-2025-49132) / env認証情報 / bcryptクラック / CUPS権限昇格 |
+| [Poison](writeups/linux/Poison.md) | Linux | Medium | LFI / 多重base64復号 / VNC(localhost)ポートフォワードでroot |
 | [Nineveh](writeups/linux/Nineveh.md) | Linux | Medium | ログインブルートフォース / phpLiteAdmin + LFI によるRCE / chkrootkit権限昇格 |
 | [Bastard](writeups/windows/Bastard.md) | Windows | Medium | Drupalgeddon2 (CVE-2018-7600) / MS10-059 カーネル権限昇格 |
 
