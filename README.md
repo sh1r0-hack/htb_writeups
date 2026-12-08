@@ -1,2 +1,33 @@
-# htb_writeups
-My htb writeup repo
+# HackTheBox Writeups
+
+HackTheBox で攻略した **Retired マシン** の学習用writeupをまとめたものです。
+偵察から権限昇格までの攻撃チェーンと、「なぜその脆弱性が成立するのか」を重視して記録しています。
+
+> flag (`user.txt` / `root.txt`) および攻略中に得た認証情報は、HTBの規約と学習目的の観点から伏せています (`<REDACTED>`)。
+
+## マシン一覧
+
+| Machine | OS | Difficulty | 主要テクニック |
+|---|---|---|---|
+| [Cap](writeups/linux/Cap.md) | Linux | Easy | IDOR / 平文認証情報 / `cap_setuid` 権限昇格 |
+| [Shocker](writeups/linux/Shocker.md) | Linux | Easy | Shellshock (CVE-2014-6271) / sudo perl 権限昇格 |
+| [Mirai](writeups/linux/mirai.md) | Linux | Easy | Pi-hole特定 / デフォルト認証情報 / sudo NOPASSWD:ALL |
+| [Jerry](writeups/windows/Jerry.md) | Windows | Easy | Tomcat Manager 弱認証 / WAR デプロイ → SYSTEM |
+| [Nineveh](writeups/linux/Nineveh.md) | Linux | Medium | ログインブルートフォース / phpLiteAdmin + LFI によるRCE / chkrootkit権限昇格 |
+| [Bastard](writeups/windows/Bastard.md) | Windows | Medium | Drupalgeddon2 (CVE-2018-7600) / MS10-059 カーネル権限昇格 |
+
+## 構成
+
+```
+htb-writeups/
+├── README.md
+└── writeups/
+    ├── linux/
+    ├── windows/
+    └── img/        # スクリーンショット
+```
+
+## 注記
+
+- 本リポジトリは HTB の **Retired マシンのみ** を対象としています（Active マシンのwriteup公開は規約で禁止されているため）。
+- 一部のマシンでは、作成当時スクリーンショットを外部 (imgur) に保存していたため画像が含まれていません。該当ページに注記しています。
