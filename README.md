@@ -13,6 +13,7 @@ HackTheBox で攻略した **Retired マシン** の学習用writeupをまとめ
 | [Shocker](writeups/linux/Shocker.md) | Linux | Easy | Shellshock (CVE-2014-6271) / sudo perl 権限昇格 |
 | [Mirai](writeups/linux/mirai.md) | Linux | Easy | Pi-hole特定 / デフォルト認証情報 / sudo NOPASSWD:ALL |
 | [Jerry](writeups/windows/Jerry.md) | Windows | Easy | Tomcat Manager 弱認証 / WAR デプロイ → SYSTEM |
+| [Agile](writeups/linux/Agile.md) | Linux | Medium | LFI / Werkzeug PIN RCE / Chromeリモートデバッグ横移動 / CVE-2023-22809 (sudoedit) 権限昇格 |
 | [Nineveh](writeups/linux/Nineveh.md) | Linux | Medium | ログインブルートフォース / phpLiteAdmin + LFI によるRCE / chkrootkit権限昇格 |
 | [Bastard](writeups/windows/Bastard.md) | Windows | Medium | Drupalgeddon2 (CVE-2018-7600) / MS10-059 カーネル権限昇格 |
 
