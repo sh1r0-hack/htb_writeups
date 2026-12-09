@@ -21,6 +21,7 @@ HackTheBox で攻略した **Retired マシン** の学習用writeupをまとめ
 | [Knife](writeups/linux/Knife.md) | Linux | Easy | PHP 8.1.0-dev バックドア (User-Agentt RCE) / sudo knife |
 | [NodeBlog](writeups/linux/NodeBlog.md) | Linux | Medium | XXE / node-serialize デシリアライゼーションRCE / sudo ALL |
 | [VariaType](writeups/linux/VariaType.md) | Linux | Hard | パストラバーサル / fontTools書き込みプリミティブ (CVE-2025-66034) / sudoスクリプトで authorized_keys 書き込み |
+| [Hospital](writeups/windows/Hospital.md) | Windows+Linux | Medium | アップロード回避RCE / GameOver(lay) / Ghostscript (CVE-2023-36664) / 平文Administrator |
 | [Nineveh](writeups/linux/Nineveh.md) | Linux | Medium | ログインブルートフォース / phpLiteAdmin + LFI によるRCE / chkrootkit権限昇格 |
 | [Bastard](writeups/windows/Bastard.md) | Windows | Medium | Drupalgeddon2 (CVE-2018-7600) / MS10-059 カーネル権限昇格 |
 
